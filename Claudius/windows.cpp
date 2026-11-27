@@ -14,3 +14,8 @@ Windows::~Windows() noexcept
 {
 	SDL_DestroyWindow(window);
 }
+
+SDL_Window* Windows::GetWindow()
+{
+	return window;
+}

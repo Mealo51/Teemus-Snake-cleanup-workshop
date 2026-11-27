@@ -5,6 +5,7 @@
 #include "Sprite.h"
 #include "Transform.h"
 #include "Image.h"
+#include "windows.hpp"
 
 #undef main
 
@@ -52,8 +53,10 @@ KeyCode TranslateKeyCode(SDL_Keycode code)
 
 int main()
 {
+	auto gamewindow = Windows();
+	auto windowptr = gamewindow.GetWindow();
 
-	SDL_Renderer* renderer = SDL_CreateRenderer(window, -1, SDL_RendererFlags::SDL_RENDERER_ACCELERATED);
+	SDL_Renderer* renderer = SDL_CreateRenderer(windowptr, -1, SDL_RendererFlags::SDL_RENDERER_ACCELERATED);
 	if (renderer == nullptr)
 	{
 		const char* error = SDL_GetError();
@@ -70,9 +73,9 @@ int main()
 	int height = 500;
 	std::string title = "";
 	game.Enter(width, height, title);
-	SDL_SetWindowSize(window, width, height);
-	SDL_SetWindowTitle(window, title.c_str());
-	SDL_SetWindowPosition(window, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED);
+	SDL_SetWindowSize(windowptr, width, height);
+	SDL_SetWindowTitle(windowptr, title.c_str());
+	SDL_SetWindowPosition(windowptr, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED);
 	
 	float dt = 1.0f / 60.0f;
 	while (running)
