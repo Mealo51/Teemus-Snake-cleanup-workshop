@@ -1,8 +1,9 @@
 #include "windowRenderer.h"
 
-Renderer::Renderer(Windows ptr)
+Renderer::Renderer(Windows& ptr)
 {
-	renderer = SDL_CreateRenderer(ptr.GetWindow(), -1, SDL_RendererFlags::SDL_RENDERER_ACCELERATED);
+	auto windowptr = ptr.GetWindow();
+	renderer = SDL_CreateRenderer(windowptr, -1, SDL_RendererFlags::SDL_RENDERER_ACCELERATED);
 	if (renderer == nullptr)
 	{
 		throw std::runtime_error(SDL_GetError());
