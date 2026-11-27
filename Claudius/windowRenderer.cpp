@@ -2,8 +2,7 @@
 
 Renderer::Renderer(Windows& ptr)
 {
-	auto windowptr = ptr.Get();
-	renderer = SDL_CreateRenderer(windowptr, -1, SDL_RendererFlags::SDL_RENDERER_ACCELERATED);
+	renderer = SDL_CreateRenderer(ptr.Get(), -1, SDL_RendererFlags::SDL_RENDERER_ACCELERATED);
 	if (renderer == nullptr)
 	{
 		throw std::runtime_error(SDL_GetError());
