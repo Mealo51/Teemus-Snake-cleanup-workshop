@@ -1,6 +1,6 @@
 #include "windowRenderer.h"
 
-Renderer::Renderer(Windows& ptr)
+Renderer::Renderer(const Windows& ptr)
 {
 	renderer = SDL_CreateRenderer(ptr.Get(), -1, SDL_RendererFlags::SDL_RENDERER_ACCELERATED);
 	if (renderer == nullptr)

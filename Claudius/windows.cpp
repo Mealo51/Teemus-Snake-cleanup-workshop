@@ -15,7 +15,7 @@ Windows::~Windows() noexcept
 	SDL_DestroyWindow(window);
 }
 
-SDL_Window* Windows::Get()
+SDL_Window* Windows::Get() const noexcept
 {
 	return window;
 }

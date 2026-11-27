@@ -5,11 +5,11 @@
 
 struct Renderer
 {
-	Renderer( Windows& ptr);
+	Renderer(const Windows& ptr);
 	Renderer() = delete;
 	~Renderer() noexcept;
 
-	SDL_Renderer* Get() { return renderer; }
+	SDL_Renderer* Get() const noexcept{ return renderer; }
 private:
 	SDL_Renderer* renderer = nullptr;
 };
