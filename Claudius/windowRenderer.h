@@ -9,7 +9,7 @@ struct Renderer
 	Renderer() = delete;
 	~Renderer() noexcept;
 
-	SDL_Renderer* getRender() { return renderer; }
+	SDL_Renderer* Get() { return renderer; }
 private:
 	SDL_Renderer* renderer = nullptr;
 };

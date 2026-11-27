@@ -2,7 +2,7 @@
 
 Renderer::Renderer(Windows& ptr)
 {
-	auto windowptr = ptr.GetWindow();
+	auto windowptr = ptr.Get();
 	renderer = SDL_CreateRenderer(windowptr, -1, SDL_RendererFlags::SDL_RENDERER_ACCELERATED);
 	if (renderer == nullptr)
 	{

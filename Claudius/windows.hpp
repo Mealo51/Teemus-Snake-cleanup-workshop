@@ -7,7 +7,7 @@ struct Windows
 	Windows();
 	~Windows() noexcept;
 
-	SDL_Window* GetWindow();
+	SDL_Window* Get();
 private:
 	SDL_Window* window = nullptr;
 };
