@@ -7,6 +7,7 @@
 #include "Image.h"
 #include "windows.hpp"
 #include "windowRenderer.h"
+#include "Constants.h"
 
 #undef main
 
@@ -73,7 +74,6 @@ int main()
 	SDL_SetWindowTitle(wind.Get(), title.c_str());
 	SDL_SetWindowPosition(wind.Get(), SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED);
 	
-	float dt = 1.0f / 60.0f;
 	while (running)
 	{
 		SDL_Event e;
@@ -125,7 +125,7 @@ int main()
 		}
 		SDL_RenderPresent(rend.Get());
 		renderManager.Clear();
-		SDL_Delay(1000 / 20); //<- "Framerate".
+		SDL_Delay(framerate); //<- "Framerate".
 	}
 
 	return 0;
