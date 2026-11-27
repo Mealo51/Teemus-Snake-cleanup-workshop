@@ -5,7 +5,7 @@
 
 struct Renderer
 {
-	Renderer();
+	Renderer(Windows ptr);
 	~Renderer() noexcept;
 
 private:

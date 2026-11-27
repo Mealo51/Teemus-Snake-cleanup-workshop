@@ -1,15 +1,15 @@
 #include "windowRenderer.h"
 
-Renderer::Renderer()
+Renderer::Renderer(Windows ptr)
 {
-	SDL_Renderer* renderer = SDL_CreateRenderer(windowptr, -1, SDL_RendererFlags::SDL_RENDERER_ACCELERATED);
+	renderer = SDL_CreateRenderer(ptr.GetWindow(), -1, SDL_RendererFlags::SDL_RENDERER_ACCELERATED);
 	if (renderer == nullptr)
 	{
-		const char* error = SDL_GetError();
+		throw std::runtime_error(SDL_GetError());
 	}
 }
 
 Renderer::~Renderer()noexcept
 {
-
+	SDL_DestroyRenderer(renderer);
 }
