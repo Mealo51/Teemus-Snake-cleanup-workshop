@@ -52,13 +52,7 @@ KeyCode TranslateKeyCode(SDL_Keycode code)
 
 int main()
 {
-	SDL_Init(SDL_INIT_EVERYTHING);
-	SDL_Window* window = SDL_CreateWindow("Base", 0, 0, 0, 0, SDL_WindowFlags::SDL_WINDOW_RESIZABLE);
-	if (window == nullptr)
-	{
-		const char* error = SDL_GetError();
-		return 0;
-	}
+
 	SDL_Renderer* renderer = SDL_CreateRenderer(window, -1, SDL_RendererFlags::SDL_RENDERER_ACCELERATED);
 	if (renderer == nullptr)
 	{
@@ -136,7 +130,6 @@ int main()
 	}
 
 	SDL_DestroyRenderer(renderer);
-	SDL_DestroyWindow(window);
 
 	return 0;
 }
