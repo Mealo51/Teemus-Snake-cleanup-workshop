@@ -40,7 +40,7 @@ void Game::Update(double dt)
 
 	if (playerOne.trans.GetPosition() == apple.trans.GetPosition())
 	{
-		playerOne.player_score++;
+		playerOne.Grow();
 		std::uniform_int_distribution<int> dist(0, 49);
 		auto x = dist(rng) * 10;
 		auto y = dist(rng) * 10;

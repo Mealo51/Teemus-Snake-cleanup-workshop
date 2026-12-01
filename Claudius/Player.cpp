@@ -83,3 +83,22 @@ void Player::ResetPlayer()
 		[this](auto& part){ part.trans.SetPosition(starting_x, starting_y); });
 	trans.SetPosition(starting_x, starting_y);
 }
+
+void Player::Grow()
+{
+	if (player_score >= static_cast<int>(parts.size())) return;
+
+	auto tailX = trans.GetX();
+	auto tailY = trans.GetX();
+
+	if (player_score > 0)
+	{
+		tailX = parts[player_score - 1].trans.GetX();
+		tailY = parts[player_score - 1].trans.GetY();
+	}
+
+	parts[player_score].trans.SetPosition(tailX, tailY);
+
+	player_score++;
+
+}

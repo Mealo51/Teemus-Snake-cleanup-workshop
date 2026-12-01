@@ -29,6 +29,7 @@ struct Player
 	void Render(RenderManager& renderManager);				// A reference or pointer doesn't need to be #include, just a forward declare.
 	void Update(double dt);
 	void ResetPlayer();
+	void Grow();
 
 	int size = 10;
 	static constexpr float movement_speed = 10.0f;
