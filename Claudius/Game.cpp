@@ -41,7 +41,10 @@ void Game::Update(double dt)
 	if (playerOne.trans.GetPosition() == apple.trans.GetPosition())
 	{
 		playerOne.player_score++;
-		apple.trans.SetPosition((rand() % 125) * 10.0f, (rand() % 70) * 10.0f);
+		std::uniform_int_distribution<int> dist(0, 49);
+		auto x = dist(rng) * 10;
+		auto y = dist(rng) * 10;
+		apple.trans.SetPosition(static_cast<float>(x), static_cast<float>(y));
 	}
 }
 
