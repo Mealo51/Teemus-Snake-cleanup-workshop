@@ -38,7 +38,6 @@ struct Player
 	bool moving_left = false;
 	bool moving_up = false;
 	bool moving_down = false;
-	bool new_snake = false;
 
 	float x_array_difference[player_size] = {};
 	float y_array_difference[player_size] = {};
