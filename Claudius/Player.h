@@ -19,7 +19,7 @@ struct Player
 	//Static == belongs to the class, not the object of the class.
 	static constexpr int player_size = 50;
 	PlayerPart parts[player_size];
-	
+
 	Transform trans;
 	Color color;
 	Rectangle rect;
@@ -34,10 +34,7 @@ struct Player
 	static constexpr float starting_x = 300.0f;
 	static constexpr float starting_y = 300.0f;
 
-	bool moving_right = false;
-	bool moving_left = false;
-	bool moving_up = false;
-	bool moving_down = false;
+	Vector2 direction{ 0.0f,0.0f };
 
 	float x_array_difference[player_size] = {};
 	float y_array_difference[player_size] = {};
