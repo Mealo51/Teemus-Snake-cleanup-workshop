@@ -1,8 +1,9 @@
 #pragma once
 
 #include "Rectangle.h"
-#include "Color.h"
 #include "Transform.h"
+#include <SDL.h>
+#include "Constants.h"
 
 struct RenderManager;
 
@@ -14,7 +15,7 @@ struct Apple
 	void Initialize(unsigned int width, unsigned int height);
 
 	Rectangle rect;
-	Color color;
+	SDL_Color color;
 	Transform trans;
 
 	bool new_apple = false;

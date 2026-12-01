@@ -9,6 +9,5 @@ void RenderManager::Render(const Rectangle& rect, const SDL_Color& color, const 
 
 void RenderManager::Clear()
 {
-	spriteEntries.clear();
 	rectEntries.clear();
 }
