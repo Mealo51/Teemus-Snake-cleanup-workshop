@@ -19,7 +19,7 @@ struct Player
 
 	//Static == belongs to the class, not the object of the class.
 	static constexpr int player_size = 50;
-	PlayerPart parts[player_size];
+	std::array<PlayerPart, player_size> parts{};
 
 	Transform trans;
 	SDL_Color color;

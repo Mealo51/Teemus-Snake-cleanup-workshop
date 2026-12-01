@@ -3,6 +3,7 @@
 #include "RenderManager.h"
 #include <iostream>
 #include <algorithm>
+#include <ranges>
 
 void Player::Initialize()
 {
