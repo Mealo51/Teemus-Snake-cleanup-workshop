@@ -1,6 +1,5 @@
 ﻿#include "SDL.h"
 #include "RenderManager.h"
-#include "ResourceManager.h"
 #include "Game.h"
 #include "Sprite.h"
 #include "Transform.h"
@@ -41,9 +40,7 @@ int main()
 	bool running = true;
 	
 	RenderManager renderManager;
-	ResourceImpl resourceImpl(rend.Get());
-	ResourceManager resourceManager(resourceImpl);
-	Game game(resourceManager);
+	Game game;
 
 	SDL_SetWindowPosition(wind.Get(), SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED);
 	

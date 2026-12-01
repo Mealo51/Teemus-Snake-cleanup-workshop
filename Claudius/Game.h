@@ -4,23 +4,19 @@
 #include <vector>
 #include "Apple.h"
 #include "Player.h"
+#include "Constants.h"
 
 struct RenderManager;
-struct ResourceManager;
+
 
 class Game
 {
 	Player playerOne;
 	Apple apple;
 
-	ResourceManager& m_resourceManager;
-
 public:
 
-	int width;
-	int height;
-
-	Game(ResourceManager& resourceManager);
+	Game();
 	~Game();
 	void Update(double dt);
 	void Render(RenderManager& rendererManager);

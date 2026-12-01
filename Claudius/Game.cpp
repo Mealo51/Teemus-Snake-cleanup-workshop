@@ -4,7 +4,7 @@
 #include "RenderManager.h"
 #include <iostream>
 
-Game::Game(ResourceManager& resourceManager) : m_resourceManager(resourceManager), width(1250), height(700)
+Game::Game()
 {
 	//Player test, moving two players to collide with each other.
 	playerOne.Initialize();
@@ -28,12 +28,12 @@ void Game::Update(double dt)
 		}
 	}
 
-	if (playerOne.trans.GetX() > width || playerOne.trans.GetX() < 0)
+	if (playerOne.trans.GetX() > scr_width || playerOne.trans.GetX() < 0)
 	{
 		playerOne.ResetPlayer();
 	}
 
-	if (playerOne.trans.GetY() > height || playerOne.trans.GetY() < 0)
+	if (playerOne.trans.GetY() > scr_height || playerOne.trans.GetY() < 0)
 	{
 		playerOne.ResetPlayer();
 	}
