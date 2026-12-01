@@ -48,7 +48,6 @@ int main()
 	int width = 500;
 	int height = 500;
 	std::string title = "";
-	game.Enter(width, height, title);
 	SDL_SetWindowSize(wind.Get(), width, height);
 	SDL_SetWindowTitle(wind.Get(), title.c_str());
 	SDL_SetWindowPosition(wind.Get(), SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED);
