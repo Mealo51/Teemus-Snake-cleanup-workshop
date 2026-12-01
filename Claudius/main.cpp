@@ -24,8 +24,8 @@ void DrawFrame(SDL_Renderer* renderer, const RenderManager& renderManager)
 					   static_cast<int>(entry.trans.position.y),
 					   entry.rect.w,
 					   entry.rect.h };
-		//SDL_RenderDrawRect(renderer, &rect);	// <- If you want to draw the "outline" of the rectangle.
-		SDL_RenderFillRect(renderer, &rect);  // <- If you want to draw a "filled" rectangle. 
+		//SDL_RenderDrawRect(renderer, &rect);
+		SDL_RenderFillRect(renderer, &rect);
 	}
 	SDL_RenderPresent(renderer);
 }
@@ -71,7 +71,7 @@ int main()
 
 		DrawFrame(rend.Get(), renderManager);
 		renderManager.Clear();
-		SDL_Delay(framerate); //<- "Framerate".
+		SDL_Delay(framerate);
 	}
 
 	return 0;
