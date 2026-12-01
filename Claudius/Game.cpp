@@ -25,17 +25,9 @@ bool Game::Enter(int& width, int& height, std::string& title)
 
 void Game::Update(double dt)
 {
-	// dt means delta time.
-	// timer += dt; <- check Game.h
-	// if (timer > updateInterval)
-	//{
-	// update snake movement
-	// timer = 0.0f; or timer -= updateInterval;
-	//}
 
 	playerOne.Update(dt);
 
-	// Player colliding on theirself.
 	for (int i = 0; i < playerOne.player_score; i++)
 	{
 		if (playerOne.trans.GetPosition() == playerOne.parts[i].trans.GetPosition())
@@ -44,19 +36,16 @@ void Game::Update(double dt)
 		}
 	}
 
-	// Player going out of X bounds.
 	if (playerOne.trans.GetX() > width || playerOne.trans.GetX() < 0)
 	{
 		playerOne.ResetPlayer();
 	}
 
-	// Player going out of Y bounds.
 	if (playerOne.trans.GetY() > height || playerOne.trans.GetY() < 0)
 	{
 		playerOne.ResetPlayer();
 	}
 
-	// Player collide on apple.
 	if (playerOne.trans.GetPosition() == apple.trans.GetPosition())
 	{
 		playerOne.player_score++;
