@@ -23,7 +23,6 @@ struct RenderManager
 	};
 
 
-	void Render(const Sprite& sprite, const Transform& trans);
 	void Render(const Rectangle& rect, const SDL_Color& color, const Transform& trans);
 	void Clear();
 
