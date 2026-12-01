@@ -1,8 +1,8 @@
 #include "windows.hpp"
 
-Windows::Windows()
+Windows::Windows(const int w, const int h)
 {
-	window = SDL_CreateWindow("Base", 0, 0, 0, 0, SDL_WindowFlags::SDL_WINDOW_RESIZABLE);
+	window = SDL_CreateWindow("Snake", 0, 0, w, h, SDL_WindowFlags::SDL_WINDOW_RESIZABLE);
 	if (window == nullptr)
 	{
 		throw std::runtime_error(SDL_GetError());

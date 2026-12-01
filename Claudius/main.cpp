@@ -34,7 +34,7 @@ int main()
 {
 	auto SDLinit(SDL_INIT_EVERYTHING);
 
-	auto wind = Windows();
+	auto wind = Windows(scr_width, scr_height);
 
 	auto rend = Renderer(wind);
 
@@ -45,11 +45,6 @@ int main()
 	ResourceManager resourceManager(resourceImpl);
 	Game game(resourceManager);
 
-	int width = 500;
-	int height = 500;
-	std::string title = "";
-	SDL_SetWindowSize(wind.Get(), width, height);
-	SDL_SetWindowTitle(wind.Get(), title.c_str());
 	SDL_SetWindowPosition(wind.Get(), SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED);
 	
 	while (running)
@@ -70,7 +65,7 @@ int main()
 
 		DrawFrame(rend.Get(), renderManager);
 		renderManager.Clear();
-		SDL_Delay(framerate);
+		SDL_Delay(tickrate);
 	}
 
 	return 0;

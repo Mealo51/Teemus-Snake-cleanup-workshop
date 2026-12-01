@@ -4,7 +4,8 @@
 
 struct Windows
 {
-	Windows();
+	Windows(const int w, const int h);
+	Windows() = delete;
 	~Windows() noexcept;
 	Windows(const Windows&) = delete;
 	Windows operator=(const Windows&) = delete;
