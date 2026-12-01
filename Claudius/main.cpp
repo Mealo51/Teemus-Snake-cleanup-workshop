@@ -54,6 +54,23 @@ KeyCode TranslateKeyCode(SDL_Keycode code)
 	}
 }
 
+void DrawFrame(SDL_Renderer* renderer, const RenderManager& renderManager)
+{
+	SDL_SetRenderDrawColor(renderer, 0, 0, 0, 0);
+	SDL_RenderClear(renderer);
+	for (const auto& entry : renderManager.rectEntries)
+	{
+		SDL_SetRenderDrawColor(renderer, entry.color.r, entry.color.g, entry.color.b, entry.color.a);
+		SDL_Rect rect{ static_cast<int>(entry.trans.position.x),
+					   static_cast<int>(entry.trans.position.y),
+					   entry.rect.w,
+					   entry.rect.h };
+		//SDL_RenderDrawRect(renderer, &rect);	// <- If you want to draw the "outline" of the rectangle.
+		SDL_RenderFillRect(renderer, &rect);  // <- If you want to draw a "filled" rectangle. 
+	}
+	SDL_RenderPresent(renderer);
+}
+
 int main()
 {
 	auto SDLinit(SDL_INIT_EVERYTHING);
@@ -93,40 +110,7 @@ int main()
 		game.Update(dt);
 		game.Render(renderManager);
 
-		SDL_SetRenderDrawColor(rend.Get(),0,0,0,0);
-		SDL_RenderClear(rend.Get());
-		for (auto &&entry : renderManager.spriteEntries)
-		{
-			if (entry.sprite.image != nullptr)
-			{
-				SDL_Rect src{ entry.sprite.source.x, entry.sprite.source.y, entry.sprite.source.w, entry.sprite.source.h };
-				SDL_Rect dst{ static_cast<int>(entry.trans.position.x),
-							  static_cast<int>(entry.trans.position.y),
-							  static_cast<int>(entry.sprite.image->width),
-							  static_cast<int>(entry.sprite.image->height) };
-				SDL_RenderCopy(rend.Get(), resourceImpl.GetTexture(entry.sprite.image->id), &src, &dst);
-			}
-			else
-			{
-				SDL_SetRenderDrawColor(rend.Get(), entry.sprite.color.r, entry.sprite.color.g, entry.sprite.color.b, entry.sprite.color.a);
-				SDL_Rect rect{ static_cast<int>(entry.trans.position.x),
-							   static_cast<int>(entry.trans.position.y),
-							   entry.sprite.source.w,
-							   entry.sprite.source.h };
-				SDL_RenderDrawRect(rend.Get(), &rect);
-			}
-		}
-		for (auto&& entry : renderManager.rectEntries)
-		{
-			SDL_SetRenderDrawColor(rend.Get(), entry.color.r, entry.color.g, entry.color.b, entry.color.a);
-			SDL_Rect rect{ static_cast<int>(entry.trans.position.x),
-						   static_cast<int>(entry.trans.position.y),
-						   entry.rect.w,
-						   entry.rect.h };
-			//SDL_RenderDrawRect(renderer, &rect);	// <- If you want to draw the "outline" of the rectangle.
-			SDL_RenderFillRect(rend.Get(), &rect);  // <- If you want to draw a "filled" rectangle. 
-		}
-		SDL_RenderPresent(rend.Get());
+		DrawFrame(rend.Get(), renderManager);
 		renderManager.Clear();
 		SDL_Delay(framerate); //<- "Framerate".
 	}
