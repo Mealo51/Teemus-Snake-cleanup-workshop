@@ -2,6 +2,7 @@
 #include <cmath>
 #include "RenderManager.h"
 #include <iostream>
+#include <algorithm>
 
 void Player::Initialize()
 {
@@ -39,7 +40,25 @@ void Player::Update(double dt)
 		y_array_difference[i] = parts[i].trans.GetY() - parts[i + 1].trans.GetY();
 	}
 
+	for (int i = player_score - 1; i > 0; i--)
+	{
+		parts[i].trans.SetPosition(
+			parts[i - 1].trans.GetX(),
+			parts[i - 1].trans.GetY()
+		);
+	}
+
+	if (player_score > 0)
+	{
+		parts[0].trans.SetPosition(
+			trans.GetX(),
+			trans.GetY()
+		);
+	}
+
 	trans.ChangePosition(direction.x * movement_speed, direction.y * movement_speed);
+
+
 }
 
 void Player::OnKeyDown(SDL_Keycode key)

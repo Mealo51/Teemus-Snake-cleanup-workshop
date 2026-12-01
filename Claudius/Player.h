@@ -4,6 +4,7 @@
 #include "Transform.h"
 #include "Rectangle.h"
 #include "Constants.h"
+#include <array>
 
 struct RenderManager;
 
@@ -36,8 +37,8 @@ struct Player
 
 	Vector2 direction{ 0.0f,0.0f };
 
-	float x_array_difference[player_size] = {};
-	float y_array_difference[player_size] = {};
+	std::array<float, player_size> x_array_difference{};
+	std::array<float, player_size> y_array_difference{};
 
 	int player_score = 0;
 };
