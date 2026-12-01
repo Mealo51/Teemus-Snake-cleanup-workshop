@@ -2,7 +2,7 @@
 
 Windows::Windows(const int w, const int h)
 {
-	window = SDL_CreateWindow("Snake", 0, 0, w, h, SDL_WindowFlags::SDL_WINDOW_RESIZABLE);
+	window = SDL_CreateWindow("Snake", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, w, h, SDL_WindowFlags::SDL_WINDOW_RESIZABLE);
 	if (window == nullptr)
 	{
 		throw std::runtime_error(SDL_GetError());

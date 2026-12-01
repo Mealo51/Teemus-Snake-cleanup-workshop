@@ -1,4 +1,4 @@
-﻿#include "SDL.h"
+﻿#include <SDL.h>
 #include "RenderManager.h"
 #include "Game.h"
 #include "Sprite.h"
@@ -11,10 +11,14 @@
 
 #undef main
 
+void SetDrawColor(SDL_Renderer* rend, const SDL_Color& c)
+{
+	SDL_SetRenderDrawColor(rend, c.r, c.g, c.b, c.a);
+}
 
 void DrawFrame(SDL_Renderer* renderer, const RenderManager& renderManager)
 {
-	SDL_SetRenderDrawColor(renderer, 0, 0, 0, 0);
+	SetDrawColor(renderer,clear_color);
 	SDL_RenderClear(renderer);
 	for (const auto& entry : renderManager.rectEntries)
 	{
@@ -41,8 +45,6 @@ int main()
 	
 	RenderManager renderManager;
 	Game game;
-
-	SDL_SetWindowPosition(wind.Get(), SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED);
 	
 	while (running)
 	{
