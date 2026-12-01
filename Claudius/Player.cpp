@@ -32,34 +32,26 @@ void Player::Render(RenderManager& renderManager)
 
 void Player::Update(double dt)
 {
-	x_array_difference[0] = trans.GetX() - parts[0].trans.GetX();
-	y_array_difference[0] = trans.GetY() - parts[0].trans.GetY();
-
-	for (int i = 1; i < (player_size - 1); i++)
+	if (player_score > 1)
 	{
-		x_array_difference[i] = parts[i].trans.GetX() - parts[i + 1].trans.GetX();
-		y_array_difference[i] = parts[i].trans.GetY() - parts[i + 1].trans.GetY();
-	}
-
-	for (int i = player_score - 1; i > 0; i--)
-	{
-		parts[i].trans.SetPosition(
-			parts[i - 1].trans.GetX(),
-			parts[i - 1].trans.GetY()
+		std::ranges::for_each(
+			std::views::iota(1, player_score) | std::views::reverse,
+			[this](int i)
+			{
+				parts[i].trans.SetPosition(
+					parts[i - 1].trans.GetX(),
+					parts[i - 1].trans.GetY()
+				);
+			}
 		);
 	}
 
 	if (player_score > 0)
 	{
-		parts[0].trans.SetPosition(
-			trans.GetX(),
-			trans.GetY()
-		);
+		parts[0].trans.SetPosition( trans.GetX(), trans.GetY());
 	}
 
 	trans.ChangePosition(direction.x * movement_speed, direction.y * movement_speed);
-
-
 }
 
 void Player::OnKeyDown(SDL_Keycode key)
@@ -87,5 +79,7 @@ void Player::ResetPlayer()
 	player_score = 0;
 	direction = { 0.0f,0.0f };
 
+	std::ranges::for_each(parts, 
+		[this](auto& part){ part.trans.SetPosition(starting_x, starting_y); });
 	trans.SetPosition(starting_x, starting_y);
 }
