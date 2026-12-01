@@ -2,7 +2,6 @@
 
 Windows::Windows()
 {
-	SDL_Init(SDL_INIT_EVERYTHING);
 	window = SDL_CreateWindow("Base", 0, 0, 0, 0, SDL_WindowFlags::SDL_WINDOW_RESIZABLE);
 	if (window == nullptr)
 	{

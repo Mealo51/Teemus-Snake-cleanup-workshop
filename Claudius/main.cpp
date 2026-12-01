@@ -8,6 +8,7 @@
 #include "windows.hpp"
 #include "windowRenderer.h"
 #include "Constants.h"
+#include "SDLInit.h"
 
 #undef main
 
@@ -55,6 +56,8 @@ KeyCode TranslateKeyCode(SDL_Keycode code)
 
 int main()
 {
+	auto SDLinit(SDL_INIT_EVERYTHING);
+
 	auto wind = Windows();
 
 	auto rend = Renderer(wind);
