@@ -30,7 +30,7 @@ void DrawFrame(SDL_Renderer* renderer, const RenderManager& renderManager)
 
 int main()
 {
-	auto SDLinit(SDL_INIT_EVERYTHING);
+	SDLI SDLinit(SDL_INIT_EVERYTHING);
 
 	auto wind = Windows(scr_width, scr_height);
 
