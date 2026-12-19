@@ -34,7 +34,7 @@ int main()
 {
 	try
 	{
-		SDLI SDLinit(SDL_INIT_EVERYTHING);
+		SDLI SDLinit(SDL_INIT_VIDEO | SDL_INIT_TIMER);
 
 		auto wind = Windows(scr_width, scr_height);
 
