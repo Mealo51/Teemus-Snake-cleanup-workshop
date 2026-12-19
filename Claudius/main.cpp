@@ -1,4 +1,4 @@
-﻿#include <SDL.h>
+#include <SDL.h>
 #include "RenderManager.h"
 #include "Game.h"
 #include "Sprite.h"
@@ -8,6 +8,8 @@
 #include "windowRenderer.h"
 #include "Constants.h"
 #include "SDLInit.h"
+#include <exception>
+#include <iostream>
 
 #undef main
 
@@ -30,37 +32,45 @@ void DrawFrame(SDL_Renderer* renderer, const RenderManager& renderManager)
 
 int main()
 {
-	SDLI SDLinit(SDL_INIT_EVERYTHING);
-
-	auto wind = Windows(scr_width, scr_height);
-
-	auto rend = Renderer(wind);
-
-	bool running = true;
-	
-	RenderManager renderManager;
-	Game game;
-	
-	while (running)
+	try
 	{
-		SDL_Event e;
-		while (SDL_PollEvent(&e))
+		SDLI SDLinit(SDL_INIT_EVERYTHING);
+
+		auto wind = Windows(scr_width, scr_height);
+
+		auto rend = Renderer(wind);
+
+		bool running = true;
+		
+		RenderManager renderManager;
+		Game game;
+		
+		while (running)
 		{
-			switch (e.type)
+			SDL_Event e;
+			while (SDL_PollEvent(&e))
 			{
-			case SDL_QUIT: running = false; break;
-			case SDL_KEYDOWN: game.OnKeyDown(e.key.keysym.sym); break;
-			case SDL_KEYUP: game.OnKeyUp(e.key.keysym.sym); break;
+				switch (e.type)
+				{
+				case SDL_QUIT: running = false; break;
+				case SDL_KEYDOWN: game.OnKeyDown(e.key.keysym.sym); break;
+				case SDL_KEYUP: game.OnKeyUp(e.key.keysym.sym); break;
+				}
 			}
+
+			game.Update(dt);
+			game.Render(renderManager);
+
+			DrawFrame(rend.Get(), renderManager);
+			renderManager.Clear();
+			SDL_Delay(tickrate);
 		}
 
-		game.Update(dt);
-		game.Render(renderManager);
-
-		DrawFrame(rend.Get(), renderManager);
-		renderManager.Clear();
-		SDL_Delay(tickrate);
+		return 0;
 	}
-
-	return 0;
+	catch (const std::exception& error)
+	{
+		std::cerr << "Snake stopped: " << error.what() << '\n';
+		return 1;
+	}
 }
