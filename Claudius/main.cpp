@@ -8,6 +8,7 @@
 #include "windowRenderer.h"
 #include "Constants.h"
 #include "SDLInit.h"
+#include <chrono>
 #include <exception>
 #include <print>
 
@@ -44,6 +45,12 @@ int main()
 		
 		RenderManager renderManager;
 		Game game;
+
+		using FrameClock = std::chrono::steady_clock;
+		constexpr auto updateInterval = std::chrono::milliseconds(tickrate);
+		constexpr auto maxCatchUp = updateInterval * 5;
+		auto previousFrame = FrameClock::now();
+		auto elapsed = FrameClock::duration::zero();
 		
 		while (running)
 		{
@@ -58,12 +65,23 @@ int main()
 				}
 			}
 
-			game.Update(dt);
+			const auto now = FrameClock::now();
+			elapsed += now - previousFrame;
+			previousFrame = now;
+			if (elapsed > maxCatchUp)
+			{
+				elapsed = maxCatchUp;
+			}
+			while (elapsed >= updateInterval)
+			{
+				game.Update(fixed_dt);
+				elapsed -= updateInterval;
+			}
+
 			game.Render(renderManager);
 
 			DrawFrame(rend.Get(), renderManager);
 			renderManager.Clear();
-			SDL_Delay(tickrate);
 		}
 
 		return 0;
