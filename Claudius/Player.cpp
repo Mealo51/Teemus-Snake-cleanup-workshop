@@ -89,7 +89,7 @@ void Player::Grow()
 	if (player_score >= static_cast<int>(parts.size())) return;
 
 	auto tailX = trans.GetX();
-	auto tailY = trans.GetX();
+	auto tailY = trans.GetY();
 
 	if (player_score > 0)
 	{
