@@ -9,7 +9,7 @@
 #include "Constants.h"
 #include "SDLInit.h"
 #include <exception>
-#include <iostream>
+#include <print>
 
 #undef main
 
@@ -70,7 +70,7 @@ int main()
 	}
 	catch (const std::exception& error)
 	{
-		std::cerr << "Snake stopped: " << error.what() << '\n';
+		std::println(stderr,"Snake stopped: {}", error.what());
 		return 1;
 	}
 }
