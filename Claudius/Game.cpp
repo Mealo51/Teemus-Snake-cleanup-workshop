@@ -28,12 +28,12 @@ void Game::Update(double dt)
 		}
 	}
 
-	if (playerOne.trans.GetX() > scr_width || playerOne.trans.GetX() < 0)
+	if (playerOne.trans.GetX() >= scr_width || playerOne.trans.GetX() < 0)
 	{
 		playerOne.ResetPlayer();
 	}
 
-	if (playerOne.trans.GetY() > scr_height || playerOne.trans.GetY() < 0)
+	if (playerOne.trans.GetY() >= scr_height || playerOne.trans.GetY() < 0)
 	{
 		playerOne.ResetPlayer();
 	}
